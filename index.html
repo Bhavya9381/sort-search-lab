@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Algo Compare — visualize, run and compare sorting, searching and analysis algorithms in your browser.">
+  <link rel="stylesheet" href="./style.css">
+  <title>Algo Compare — Sorting &amp; Search Visualizer</title>
+  <script src="./code.js" defer></script>
+</head>
+
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17 L9 5 L15 17 M5 13 h8" />
+            <path d="M17 7 h4 M17 12 h4 M17 17 h4" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="glitch" data-text="Algo Compare">Algo Compare</h1>
+          <p class="tagline">Run, inspect and compare classic sorting &amp; search algorithms - instantly.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="card" aria-labelledby="dataset-heading">
+        <h2 id="dataset-heading">1. Dataset</h2>
+        <label for="data-input">Enter numbers separated by commas</label>
+        <textarea id="data-input" rows="3" placeholder="e.g. 42, 7, 19, 3, 56, 23, 8"
+          aria-describedby="dataset-hint"></textarea>
+        <p id="dataset-hint" class="hint">Numeric values only (integers or decimals). Up to 5,000 values.</p>
+        <div class="chip-row">
+          <span class="chip-label">Quick fill:</span>
+          <button type="button" class="chip" data-sample="random">Random</button>
+          <button type="button" class="chip" data-sample="sorted">Sorted</button>
+          <button type="button" class="chip" data-sample="reversed">Reversed</button>
+          <button type="button" class="chip" data-sample="duplicates">Duplicates</button>
+          <button type="button" class="chip chip-clear" id="clear-btn">Clear</button>
+        </div>
+        <div class="viz-controls">
+          <label class="switch">
+            <input type="checkbox" id="animate-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-label">Animate sorting</span>
+          </label>
+          <label class="speed-control">
+            <span>Speed</span>
+            <select id="speed-select">
+              <option value="fast">Turbo</option>
+              <option value="normal" selected>Normal</option>
+              <option value="slow">Chill</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="actions-heading">
+        <h2 id="actions-heading">2. Choose an action</h2>
+
+        <div class="action-group">
+          <h3>Sorting</h3>
+          <div class="btn-row">
+            <button class="btn" data-action="merge" type="button">Merge Sort</button>
+            <button class="btn" data-action="quick" type="button">Quick Sort</button>
+            <button class="btn" data-action="bubble" type="button">Bubble Sort</button>
+            <button class="btn btn-primary" data-action="compare" type="button">Compare All Sorts</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <h3>Searching</h3>
+          <div class="btn-row search-row">
+            <input type="text" id="search-target" placeholder="Value to find" aria-label="Value to search for">
+            <button class="btn" data-action="linear-search" type="button">Linear Search</button>
+            <button class="btn" data-action="binary-search" type="button">Binary Search</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <h3>Analysis</h3>
+          <div class="btn-row">
+            <button class="btn" data-action="minmax" type="button">Min / Max</button>
+            <button class="btn" data-action="analyze" type="button">Analyze Dataset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-heading">
+        <div class="result-header">
+          <h2 id="result-heading">3. Result</h2>
+          <button type="button" id="copy-btn" class="icon-btn" hidden>Copy</button>
+        </div>
+        <div id="visualizer" class="visualizer" hidden aria-hidden="true"></div>
+        <div id="result-content" class="result-content" aria-live="polite">
+          <p class="placeholder">Enter a dataset above, then pick an action to see results here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="footer-privacy">Everything runs locally in your browser - no data leaves your device.</p>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <div class="footer-details">
+        <p class="footer-author">Built by <strong>Bhavyasri Gunamgari</strong></p>
+        <nav class="footer-links" aria-label="Author links">
+          <a href="https://www.linkedin.com/in/bhavyasri-gunamgari-66b776278/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Bhavya9381" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+        <p class="footer-copyright">&copy; 2026 Bhavyasri Gunamgari. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
